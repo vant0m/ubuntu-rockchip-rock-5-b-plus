@@ -7,6 +7,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-11-29
+
 ### Added
 
 - A changelog, a logo, and a README built on a common template.
@@ -79,5 +81,6 @@ tag is no longer available.
 
 - Bluetooth of the onboard RTL8852BE on 22.04 and 24.04.
 
-[Unreleased]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/compare/v1.1.0...main
+[Unreleased]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/compare/v1.1.1...main
+[1.1.1]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/releases/tag/v1.1.0
