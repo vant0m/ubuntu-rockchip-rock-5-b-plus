@@ -44,7 +44,7 @@ _Ubuntu images for one board, and only that one: the Radxa ROCK 5B+._
 | Check                  | State                                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Lint · Build · Release | see the badges above (GitHub Actions, one workflow each)                                                                  |
-| Latest version         | **[v1.1.0](CHANGELOG.md#110--2026-10-16)** — 2026-10-16 (pre-release)                                                     |
+| Latest version         | **[v1.1.1](CHANGELOG.md#111--2026-11-29)** — 2026-11-29 (pre-release)                                                     |
 | Images                 | [releases](https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/releases), or the artifacts of a [Build][ci-build] run |
 
 | Release                     | Kernel                                              | U-Boot               | Status                                            |
@@ -88,6 +88,8 @@ one file or one command.
   machine. Only U-Boot is built here, from mainline.
 - **Headless first.** The work goes into the server images, the desktop ones are
   beta.
+- **No public login.** The default password expires on the first login, and
+  with an SSH key in `user-data`, SSH only accepts keys from the first boot.
 
 The **server diet** image is the server image without what a headless server
 does not need, like the DietPi or minimal Armbian images.
@@ -543,8 +545,9 @@ been checked on it: please report what works and what does not.
 | `config/boards/rock-5b-plus.sh` | What the image changes for the board                             |
 | `config/livecd-rootfs/`         | Changes made in the root filesystem of 26.04 and 26.10           |
 | `scripts/`                      | Build steps, `diet-image.sh`, `hw-report.sh`                     |
+| `tests/`, `.github/scripts/`    | Checks run by the Lint workflow, matrix of the builds            |
 | `packages/u-boot-*`             | U-Boot packages: mainline and the Radxa fork                     |
-| `overlay/`                      | Files of the image: installer, services, `u-boot-update` wrapper |
+| `overlay/`                      | Files of the image: cloud-init seed, installer, services, `u-boot-update` wrapper, SSH key-only |
 
 </details>
 
@@ -569,6 +572,7 @@ Versions follow [Semantic Versioning](https://semver.org/); every change is in
 
 | Version                               | Date       | Highlights                                                                            |
 | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| [1.1.1](CHANGELOG.md#111--2026-11-29) | 2026-11-29 | Kernel updates fixed (`flash-kernel` pinned), HWE kernel on 26.04                     |
 | [1.1.0](CHANGELOG.md#110--2026-10-16) | 2026-10-16 | Installer to the eMMC and NVMe, server diet, boot of the 26.04 and 26.10 images fixed |
 | [1.0.0](CHANGELOG.md#100--2026-10)    | 2026-10    | First images of the fork: 26.04 and 26.10 on mainline, ROCK 5B+ only                  |
 
