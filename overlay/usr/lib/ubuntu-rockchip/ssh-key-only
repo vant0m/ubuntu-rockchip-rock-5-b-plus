@@ -1,0 +1,45 @@
+#!/bin/bash
+
+# Turn off SSH password logins when a public key was installed for a user on
+# the first boot, by cloud-init from the user-data file of the CIDATA
+# partition. Without a valid key, nothing changes: password logins stay on,
+# with the expired default password, so that nobody is locked out.
+#
+# Run once by ubuntu-rockchip-ssh-key-only.service, after cloud-init has
+# created the users and before sshd accepts connections.
+
+set -eu
+
+# Only changed by the tests
+root="${UBUNTU_ROCKCHIP_ROOT:-}"
+
+conf="${root}/etc/ssh/sshd_config.d/05-ubuntu-rockchip-key-only.conf"
+stamp="${root}/var/lib/ubuntu-rockchip/ssh-key-only.done"
+
+keys=""
+for file in "${root}"/home/*/.ssh/authorized_keys; do
+    # ssh-keygen succeeds when the file holds at least one valid key
+    if [ -s "${file}" ] && ssh-keygen -l -f "${file}" > /dev/null 2>&1; then
+        keys="${file}"
+        break
+    fi
+done
+
+if [ -n "${keys}" ]; then
+    mkdir -p "$(dirname "${conf}")"
+    # sshd keeps the first value it reads, this file comes before the
+    # 50-cloud-init.conf that ssh_pwauth writes
+    cat > "${conf}" << EOF
+# Written by ubuntu-rockchip-ssh-key-only on the first boot: a public key was
+# found in ${keys#"${root}"}, so only keys can log in.
+# Remove this file and restart ssh to allow passwords again.
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+EOF
+    echo "ubuntu-rockchip-ssh-key-only: key found in ${keys#"${root}"}, SSH password logins turned off"
+else
+    echo "ubuntu-rockchip-ssh-key-only: no SSH key provided, password logins stay on with the expired default password"
+fi
+
+mkdir -p "$(dirname "${stamp}")"
+touch "${stamp}"

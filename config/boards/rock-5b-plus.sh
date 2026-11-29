@@ -73,6 +73,15 @@ function config_image_hook__rock-5b-plus() {
         mkdir -p "${rootfs}/etc/modprobe.d"
         echo "blacklist tyr" > "${rootfs}/etc/modprobe.d/rock-5b-plus.conf"
 
+        # Turn off SSH password logins on the first boot when a public key
+        # was given in user-data. The desktop images have no cloud-init and
+        # no default user, GNOME Initial Setup creates the first account
+        if [[ ${FLAVOR} != "desktop" ]]; then
+            install -D -m 755 "${overlay}/usr/lib/ubuntu-rockchip/ssh-key-only" "${rootfs}/usr/lib/ubuntu-rockchip/ssh-key-only"
+            cp "${overlay}/usr/lib/systemd/system/ubuntu-rockchip-ssh-key-only.service" "${rootfs}/usr/lib/systemd/system/"
+            chroot "${rootfs}" systemctl enable ubuntu-rockchip-ssh-key-only
+        fi
+
         # Keep the clock across reboots, the images use chrony and not
         # systemd-timesyncd, which would do it
         cp "${overlay}/usr/lib/systemd/system/ubuntu-rockchip-save-clock.service" "${rootfs}/usr/lib/systemd/system/"

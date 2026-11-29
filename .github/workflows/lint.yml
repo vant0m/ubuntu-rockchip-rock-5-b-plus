@@ -16,4 +16,21 @@ jobs:
         run: |
           shellcheck -x build.sh scripts/*.sh .github/scripts/*.sh \
             config/boards/*.sh config/suites/*.sh config/flavors/*.sh \
-            config/livecd-rootfs/*.chroot
+            config/livecd-rootfs/*.chroot tests/*.sh \
+            overlay/usr/lib/ubuntu-rockchip/ssh-key-only
+
+  first-boot:
+    runs-on: ubuntu-24.04
+    name: First boot security
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install cloud-init
+        run: sudo apt-get update && sudo apt-get install -y cloud-init
+
+      - name: Check user-data and the SSH key-only service
+        run: python3 .github/scripts/check-user-data.py
+
+      - name: Test the SSH key-only script
+        run: tests/ssh-key-only.sh
