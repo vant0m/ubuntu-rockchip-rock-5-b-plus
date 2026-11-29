@@ -44,7 +44,7 @@ _Ubuntu images for one board, and only that one: the Radxa ROCK 5B+._
 | Check                  | State                                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Lint · Build · Release | see the badges above (GitHub Actions, one workflow each)                                                                  |
-| Latest version         | **[v1.1.1](CHANGELOG.md#111--2026-11-29)** — 2026-11-29 (pre-release)                                                     |
+| Latest version         | **[v1.2.0](CHANGELOG.md#120--2026-11-29)** — 2026-11-29 (pre-release)                                                     |
 | Images                 | [releases](https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/releases), or the artifacts of a [Build][ci-build] run |
 
 | Release                     | Kernel                                              | U-Boot               | Status                                            |
@@ -576,6 +576,7 @@ Versions follow [Semantic Versioning](https://semver.org/); every change is in
 
 | Version                               | Date       | Highlights                                                                            |
 | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| [1.2.0](CHANGELOG.md#120--2026-11-29) | 2026-11-29 | No public SSH login: password logins off when a key is given (untested on hardware) |
 | [1.1.1](CHANGELOG.md#111--2026-11-29) | 2026-11-29 | Kernel updates fixed (`flash-kernel` pinned), HWE kernel on 26.04                     |
 | [1.1.0](CHANGELOG.md#110--2026-10-16) | 2026-10-16 | Installer to the eMMC and NVMe, server diet, boot of the 26.04 and 26.10 images fixed |
 | [1.0.0](CHANGELOG.md#100--2026-10)    | 2026-10    | First images of the fork: 26.04 and 26.10 on mainline, ROCK 5B+ only                  |
