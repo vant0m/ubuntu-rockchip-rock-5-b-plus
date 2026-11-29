@@ -291,6 +291,62 @@ boot: user, password, SSH keys, network, see the
 
 </details>
 
+<details>
+<summary>🔹 <b>First login and SSH keys</b></summary>
+
+The server images (26.04 and 26.10, `server` and `server-diet`) create the user
+`ubuntu` with the password `ubuntu`, **expired**: the first login, over HDMI, a
+serial console or SSH, must set a new password before anything else.
+
+**Without an SSH key**, password logins over SSH stay on, so a board without a
+screen stays reachable. Log in once right away to replace the public password,
+before exposing the board to an untrusted network.
+
+**With an SSH key**, the board never accepts a password over SSH. Before the
+first boot, add your public key to the `user-data` file of the `CIDATA`
+partition. A minimal `user-data`:
+
+```yaml
+#cloud-config
+users:
+  - default
+  - name: ubuntu
+    groups: video
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAA... you@your-computer
+chpasswd:
+  expire: true
+  users:
+    - name: ubuntu
+      password: ubuntu
+      type: text
+ssh_pwauth: true
+```
+
+Use the content of your **public** key file (`~/.ssh/id_ed25519.pub`, never the
+private one), on one line. On the first boot, cloud-init installs the key, then
+`ubuntu-rockchip-ssh-key-only` sees it and turns off password logins over SSH,
+before sshd accepts any connection. Log in with `ssh ubuntu@<address>`: the
+local password still expires, set a new one for `sudo` and the console.
+`ssh_import_id` (`gh:your-github-user`) works too.
+
+> [!WARNING]
+> - Only keys that `ssh-keygen` can read count: with a mistyped key, password
+>   logins stay on. With a valid key that is not yours, SSH only accepts that
+>   key: log in on the HDMI or serial console to fix it.
+> - Keep the file valid YAML, indented with spaces. cloud-init ignores a file
+>   it cannot read, and the `ubuntu` user then gets no password at all.
+> - To allow passwords again: `sudo rm /etc/ssh/sshd_config.d/05-ubuntu-rockchip-key-only.conf`
+>   then `sudo systemctl restart ssh`.
+
+The choice is made once, on the first boot, and kept by the installer to the
+eMMC or NVMe. A key added later does not turn password logins off.
+
+The desktop images have no default user: their setup wizard creates the first
+account.
+
+</details>
+
 <div align="right">
 
 [![][back-to-top]](#readme-top)
@@ -302,7 +358,9 @@ boot: user, password, SSH keys, network, see the
 1. Insert the SD card and power on the board. The first boot may take up to two
    minutes.
 2. Log in as `ubuntu`, password `ubuntu`, over HDMI, a serial console or SSH.
-   You will be asked to change the password on the first login.
+   You must change the password on the first login. With an SSH key in
+   `user-data`, SSH only accepts the key, see
+   [First login and SSH keys](#configuration).
 3. Install to the eMMC or an NVMe drive, see below.
 
 Ubuntu Desktop starts its own setup wizard over HDMI.
@@ -493,9 +551,10 @@ been checked on it: please report what works and what does not.
 - **More:** [changelog](CHANGELOG.md) · [build workflows](.github/workflows/)
 
 > [!NOTE]
-> The server images start with a public password and with password logins over
-> SSH enabled. The first login asks for a new password: do it before exposing the
-> board to an untrusted network.
+> The server images start with a public password, expired on the first login.
+> Without an SSH key in `user-data`, password logins over SSH stay on: log in
+> once to replace the password before exposing the board to an untrusted
+> network. With a key, SSH only accepts keys from the first boot.
 
 <div align="right">
 

@@ -7,6 +7,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- When an SSH public key is given in `user-data`, the server images turn off
+  password logins over SSH on the first boot, before sshd accepts any
+  connection. Without a key, password logins stay on with the expired default
+  password, so the board stays reachable.
+
 ## [1.1.1] — 2026-11-29
 
 ### Added
