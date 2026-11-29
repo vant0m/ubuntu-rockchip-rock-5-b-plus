@@ -1,0 +1,19 @@
+[Unit]
+Description=Turn off SSH password logins when a key was provided for the first boot
+Documentation=https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus
+# Once, after cloud-init has created the users and installed their keys, and
+# before sshd accepts connections, so a password login is never accepted on
+# a board set up with a key. The installer to the eMMC or NVMe copies the
+# result, or runs this on the first boot of the installed system
+DefaultDependencies=no
+After=local-fs.target cloud-init-main.service cloud-init-local.service cloud-init-network.service
+Before=sysinit.target ssh.socket ssh.service shutdown.target
+Conflicts=shutdown.target
+ConditionPathExists=!/var/lib/ubuntu-rockchip/ssh-key-only.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/ubuntu-rockchip/ssh-key-only
+
+[Install]
+WantedBy=sysinit.target
