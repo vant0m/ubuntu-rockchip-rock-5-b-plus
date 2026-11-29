@@ -296,6 +296,10 @@ boot: user, password, SSH keys, network, see the
 <details>
 <summary>🔹 <b>First login and SSH keys</b></summary>
 
+> [!NOTE]
+> Turning off password logins when a key is given is new and not tested on
+> hardware yet. Keep a screen or a serial console at hand for the first boot.
+
 The server images (26.04 and 26.10, `server` and `server-diet`) create the user
 `ubuntu` with the password `ubuntu`, **expired**: the first login, over HDMI, a
 serial console or SSH, must set a new password before anything else.
