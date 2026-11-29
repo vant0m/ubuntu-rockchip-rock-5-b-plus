@@ -7,6 +7,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-11-29
+
 ### Security
 
 - When an SSH public key is given in `user-data`, the server images turn off
@@ -88,6 +90,7 @@ tag is no longer available.
 
 - Bluetooth of the onboard RTL8852BE on 22.04 and 24.04.
 
-[Unreleased]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/compare/v1.1.1...main
+[Unreleased]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/compare/v1.2.0...main
+[1.2.0]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/vant0m/ubuntu-rockchip-rock-5-b-plus/releases/tag/v1.1.0
